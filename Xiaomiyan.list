@@ -1,0 +1,41 @@
+# NAME: Xiaomiyan-Ads
+# 小眯眼 App 开屏广告拦截
+# 抓包：2026-12-25，iPhone 实抓（小眯眼 260106）
+#
+# 用法：QX → 分流 → 引用 → + → 粘贴下面的地址
+#   https://cdn.jsdelivr.net/gh/zzxyscc6699/cainiao-moyu@master/Xiaomiyan.list
+#
+# 说明：全部为广告 SDK 域名，纯分流拦截，不需要 MitM，也不需要脚本。
+#      其中 7 个域名启用了 SSL Pinning（证书固定），无法 MITM 解密，
+#      只能靠分流层 REJECT，所以必须用分流规则，不能只靠重写。
+
+# ---------- 聚合广告 SDK ----------
+HOST-SUFFIX,1rtb.net,REJECT
+HOST-SUFFIX,fancyapi.com,REJECT
+HOST-SUFFIX,zhangyuyidong.cn,REJECT
+HOST-SUFFIX,ad.gameley.com,REJECT
+HOST-SUFFIX,dashisx.com,REJECT
+HOST-SUFFIX,adintl.cn,REJECT
+
+# ---------- 广点通 ----------
+HOST-SUFFIX,sdk.e.qq.com,REJECT
+HOST-SUFFIX,gdt.qq.com,REJECT
+HOST-SUFFIX,ugdtimg.com,REJECT
+HOST-SUFFIX,tfogc.com,REJECT
+
+# ---------- 百度联盟 ----------
+HOST-SUFFIX,wn.pos.baidu.com,REJECT
+HOST-SUFFIX,als.baidu.com,REJECT
+HOST-SUFFIX,mobads-logs.baidu.com,REJECT
+HOST-SUFFIX,mobads-pre-config.cdn.bcebos.com,REJECT
+
+# ---------- 阿里妈妈素材 ----------
+HOST-SUFFIX,qh-material.taobao.com,REJECT
+
+# ---------- SSL Pinning 广告 SDK（无法 MITM，只能分流拦） ----------
+HOST-SUFFIX,ulogs.umeng.com,REJECT
+HOST-SUFFIX,ulogs.umengcloud.com,REJECT
+HOST-SUFFIX,dc.sigmob.cn,REJECT
+HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+HOST-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+HOST-SUFFIX,gdfp.gifshow.com,REJECT
